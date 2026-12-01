@@ -129,6 +129,7 @@
 
     /* Luminous Gradient Text Shimmer */
     .text-gradient-sunset {
+      color: #FFFFFF;
       background: linear-gradient(120deg, #FFFFFF 0%, #BAE6FD 35%, #C4B5FD 70%, #FFFFFF 100%);
       background-size: 220% auto;
       -webkit-background-clip: text;
@@ -411,15 +412,30 @@
       transition: opacity 0.3s ease;
     }
 
-    /* Mobile Speed Optimization */
+    /* Mobile Speed & Visibility Optimization */
     @media (max-width: 767px) {
       #hero-video,
       #hero-3d-canvas,
       #dark-3d-canvas {
         display: none !important;
       }
+      .animate-hero-1,
+      .animate-hero-2,
+      .animate-hero-3,
+      .animate-hero-4 {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        animation: none !important;
+      }
+      .text-gradient-sunset {
+        background: none !important;
+        -webkit-background-clip: border-box !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        color: #FFFFFF !important;
+        animation: none !important;
+      }
       .hero-orange-overlay,
-      .text-gradient-sunset,
       .animate-blob-1,
       .animate-blob-2,
       .animate-spin-slow,
@@ -492,7 +508,7 @@
 
 
   <!-- =====================================================================
-       1. HERO SECTION — Full-Bleed Video + Cosmic Indigo/Cyan Aurora + 3D Orbit
+1. HERO SECTION — Full-Bleed Video + Cosmic Indigo/Cyan Aurora + 3D Orbit
        ===================================================================== -->
   <section id="hero" class="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-brand-orange text-white pt-28 pb-10">
 
@@ -637,7 +653,7 @@
 
 
   <!-- =====================================================================
-       2. ABOUT SECTION — Cool Pearl & Sky Aurora + Circular Portrait Photo
+2. ABOUT SECTION — Cool Pearl & Sky Aurora + Circular Portrait Photo
        ===================================================================== -->
   <section id="about" class="cream-aurora-bg text-brand-espresso py-24 sm:py-32 border-b border-brand-sandBorder/70">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -823,7 +839,7 @@
 
 
   <!-- =====================================================================
-       3. EXPERIENCE SECTION — Soft Lavender & Ice Blue Aurora
+3. EXPERIENCE SECTION — Soft Lavender & Ice Blue Aurora
        ===================================================================== -->
   <section id="experience" class="sand-aurora-bg text-brand-espresso py-24 sm:py-32">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -949,7 +965,7 @@
 
 
   <!-- =====================================================================
-       4. PROJECTS SECTION — Midnight Sapphire & Cyan/Violet Aurora
+4. PROJECTS SECTION — Midnight Sapphire & Cyan/Violet Aurora
        ===================================================================== -->
   <section id="projects" class="charcoal-aurora-bg text-brand-cream py-24 sm:py-32 border-b border-white/10 relative overflow-hidden">
     <canvas id="dark-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
@@ -1172,7 +1188,7 @@
 
 
   <!-- =====================================================================
-       5. CONTACT SECTION — Midnight Sapphire Footer & Direct Links
+5. CONTACT SECTION — Midnight Sapphire Footer & Direct Links
        ===================================================================== -->
   <footer id="contact" class="charcoal-aurora-bg text-brand-cream pt-24 pb-16">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
