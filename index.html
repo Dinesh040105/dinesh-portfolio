@@ -879,7 +879,7 @@
           </div>
         </div>
 
-        <!-- Role 2: Tamizha Software Solutions -->
+        <!-- Role 3: Tamizha Software Solutions -->
         <div class="relative pl-8 sm:pl-12 reveal">
           <!-- Timeline Node -->
           <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 ring-4 ring-indigo-100 shadow-md"></span>
@@ -1317,11 +1317,11 @@
           }
           ctx.strokeStyle =
             w === 0
-              ? 'rgba(56, 189, 248, 0.26)'
+              ? 'rgba(56, 189, 248, 0.28)'
               : w === 1
-              ? 'rgba(192, 132, 252, 0.22)'
+              ? 'rgba(168, 85, 247, 0.24)'
               : w === 2
-              ? 'rgba(129, 140, 248, 0.18)'
+              ? 'rgba(99, 102, 241, 0.22)'
               : 'rgba(255, 255, 255, 0.12)';
           ctx.lineWidth = 2.2;
           ctx.stroke();
@@ -1361,7 +1361,7 @@
 
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(186, 230, 253, ${p.alpha})`;
+          ctx.fillStyle = `rgba(125, 211, 252, ${p.alpha})`;
           ctx.fill();
 
           if (!isMobile) {
@@ -1374,7 +1374,7 @@
                 ctx.beginPath();
                 ctx.moveTo(p.x, p.y);
                 ctx.lineTo(p2.x, p2.y);
-                ctx.strokeStyle = `rgba(125, 211, 252, ${(1 - dist / 115) * 0.18})`;
+                ctx.strokeStyle = `rgba(129, 140, 248, ${(1 - dist / 115) * 0.24})`;
                 ctx.lineWidth = 1;
                 ctx.stroke();
               }
@@ -1392,7 +1392,7 @@
       const roles = [
         'UI/UX Design',
         'Brand & Graphic Design',
-        'Technical SEO & Growth',
+        'Technical SEO',
         'Software QA & Testing',
       ];
       let roleIdx = 0;
