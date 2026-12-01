@@ -312,18 +312,14 @@
     }
 
     /* Typewriter Cursor Blink */
-    @keyframes cursorBlink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
+    @keyframes roleFadeSlide {
+      0% { opacity: 0; transform: translateY(6px); }
+      15% { opacity: 1; transform: translateY(0); }
+      85% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 0; transform: translateY(-6px); }
     }
-    .typewriter-cursor {
-      display: inline-block;
-      width: 3px;
-      height: 1.05em;
-      background-color: #38BDF8;
-      margin-left: 4px;
-      vertical-align: middle;
-      animation: cursorBlink 0.9s infinite;
+    .role-fade-active {
+      animation: roleFadeSlide 2.6s ease-in-out infinite;
     }
 
     /* Ambient Portrait Orbit Ring */
@@ -526,14 +522,18 @@
         Dineshkumar M
       </h1>
 
-      <div class="animate-hero-3 mt-6 flex flex-wrap items-center gap-2 text-lg sm:text-2xl lg:text-[28px] font-display font-bold text-white/95 max-w-3xl leading-snug">
-        <span class="text-cyan-200 font-semibold">Specialist in</span>
-        <span id="hero-typewriter" class="px-3.5 py-1 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-white shadow-inner">UI/UX Design</span><span class="typewriter-cursor"></span>
-      </div>
-      <p class="animate-hero-3 mt-3 text-sm sm:text-base font-medium text-cyan-100/90 tracking-wide">
+      <p class="animate-hero-3 mt-5 text-sm sm:text-base font-medium text-cyan-100/90 tracking-wide">
         UI/UX Designer <span class="text-white/50 mx-1.5">|</span> Graphic Designer <span class="text-white/50 mx-1.5">|</span> SEO Analyst <span class="text-white/50 mx-1.5">|</span> Software Tester
       </p>
-      <p class="animate-hero-4 mt-2.5 text-base sm:text-lg text-white/85 max-w-2xl font-normal">
+
+      <div class="animate-hero-3 mt-3 flex flex-wrap items-center gap-2 text-base sm:text-xl font-display font-bold text-white/95 max-w-3xl">
+        <span class="text-cyan-200 font-semibold">Specialist in</span>
+        <span id="hero-typewriter" class="role-fade-active inline-block px-3.5 py-1 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-white shadow-inner">
+          UI/UX Design
+        </span>
+      </div>
+
+      <p class="animate-hero-4 mt-3 text-base sm:text-lg text-white/85 max-w-2xl font-normal">
         Creating User-Friendly Designs &amp; Quality Digital Experiences
       </p>
 
@@ -1265,6 +1265,7 @@
     function initHeroMotionCanvas() {
       const canvas = document.getElementById('hero-motion-canvas');
       if (!canvas) return;
+      const isMobile = window.innerWidth < 768;
       const ctx = canvas.getContext('2d');
       let width = (canvas.width = canvas.parentElement.clientWidth);
       let height = (canvas.height = canvas.parentElement.clientHeight);
@@ -1275,39 +1276,42 @@
         height = canvas.height = canvas.parentElement.clientHeight;
       });
 
-      const particles = Array.from({ length: 65 }, () => ({
+      const particleCount = isMobile ? 18 : 55;
+      const particles = Array.from({ length: particleCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        r: Math.random() * 2.6 + 0.8,
-        vx: (Math.random() - 0.5) * 0.75,
-        vy: -Math.random() * 0.85 - 0.3,
-        alpha: Math.random() * 0.65 + 0.25,
+        r: Math.random() * 2.4 + 0.8,
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: -Math.random() * 0.75 - 0.25,
+        alpha: Math.random() * 0.6 + 0.25,
       }));
 
       // Shooting Stars / Light Streaks for Video-Like Energy
-      const shootingStars = Array.from({ length: 4 }, () => ({
+      const shootingStars = Array.from({ length: isMobile ? 2 : 4 }, () => ({
         x: Math.random() * width,
         y: Math.random() * (height * 0.5),
-        len: Math.random() * 95 + 65,
-        speed: Math.random() * 6 + 5,
-        alpha: Math.random() * 0.6 + 0.3,
+        len: Math.random() * 90 + 60,
+        speed: Math.random() * 5 + 4,
+        alpha: Math.random() * 0.55 + 0.25,
       }));
 
       let tick = 0;
       function drawMotionFrame() {
         requestAnimationFrame(drawMotionFrame);
-        tick += 0.018;
+        tick += 0.016;
         ctx.clearRect(0, 0, width, height);
 
         // Flowing Luminous Energy Waves (Video Motion Feel)
-        for (let w = 0; w < 4; w++) {
+        const waveCount = isMobile ? 2 : 4;
+        for (let w = 0; w < waveCount; w++) {
           ctx.beginPath();
           const baseY = height * (0.28 + w * 0.16);
-          for (let x = 0; x <= width; x += 20) {
+          const step = isMobile ? 36 : 20;
+          for (let x = 0; x <= width; x += step) {
             const y =
               baseY +
-              Math.sin(x * 0.0045 + tick + w * 1.4) * 42 +
-              Math.cos(x * 0.0085 - tick * 0.9) * 20;
+              Math.sin(x * 0.0045 + tick + w * 1.4) * 38 +
+              Math.cos(x * 0.0085 - tick * 0.9) * 18;
             if (x === 0) ctx.moveTo(x, y);
             else ctx.lineTo(x, y);
           }
@@ -1319,7 +1323,7 @@
               : w === 2
               ? 'rgba(129, 140, 248, 0.18)'
               : 'rgba(255, 255, 255, 0.12)';
-          ctx.lineWidth = 2.4;
+          ctx.lineWidth = 2.2;
           ctx.stroke();
         }
 
@@ -1360,18 +1364,20 @@
           ctx.fillStyle = `rgba(186, 230, 253, ${p.alpha})`;
           ctx.fill();
 
-          for (let j = i + 1; j < particles.length; j++) {
-            const p2 = particles[j];
-            const dx = p.x - p2.x;
-            const dy = p.y - p2.y;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 115) {
-              ctx.beginPath();
-              ctx.moveTo(p.x, p.y);
-              ctx.lineTo(p2.x, p2.y);
-              ctx.strokeStyle = `rgba(125, 211, 252, ${(1 - dist / 115) * 0.18})`;
-              ctx.lineWidth = 1;
-              ctx.stroke();
+          if (!isMobile) {
+            for (let j = i + 1; j < particles.length; j++) {
+              const p2 = particles[j];
+              const dx = p.x - p2.x;
+              const dy = p.y - p2.y;
+              const dist = Math.sqrt(dx * dx + dy * dy);
+              if (dist < 115) {
+                ctx.beginPath();
+                ctx.moveTo(p.x, p.y);
+                ctx.lineTo(p2.x, p2.y);
+                ctx.strokeStyle = `rgba(125, 211, 252, ${(1 - dist / 115) * 0.18})`;
+                ctx.lineWidth = 1;
+                ctx.stroke();
+              }
             }
           }
         }
@@ -1379,37 +1385,22 @@
       drawMotionFrame();
     }
 
-    // Dynamic Typewriter Role Switcher
+    // Smooth Zero-Lag Role Switcher (No Typewriter Jitter on Mobile)
     function initHeroTypewriter() {
       const el = document.getElementById('hero-typewriter');
       if (!el) return;
       const roles = [
-        'UI/UX Design & Prototyping',
+        'UI/UX Design',
         'Brand & Graphic Design',
         'Technical SEO & Growth',
         'Software QA & Testing',
       ];
       let roleIdx = 0;
-      let charIdx = roles[0].length;
-      let deleting = true;
 
       setInterval(() => {
-        const current = roles[roleIdx];
-        if (!deleting) {
-          charIdx++;
-          el.textContent = current.slice(0, charIdx);
-          if (charIdx === current.length) {
-            deleting = true;
-          }
-        } else {
-          charIdx--;
-          el.textContent = current.slice(0, Math.max(0, charIdx));
-          if (charIdx === 0) {
-            deleting = false;
-            roleIdx = (roleIdx + 1) % roles.length;
-          }
-        }
-      }, 95);
+        roleIdx = (roleIdx + 1) % roles.length;
+        el.textContent = roles[roleIdx];
+      }, 2600);
     }
 
     // -----------------------------------------------------------------------
@@ -1417,7 +1408,7 @@
     // -----------------------------------------------------------------------
     function initHero3DScene() {
       const canvas = document.getElementById('hero-3d-canvas');
-      if (!canvas || typeof THREE === 'undefined') return;
+      if (!canvas || typeof THREE === 'undefined' || window.innerWidth < 768) return;
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
@@ -1506,7 +1497,7 @@
 
     function initDarkProjects3DScene() {
       const canvas = document.getElementById('dark-3d-canvas');
-      if (!canvas || typeof THREE === 'undefined') return;
+      if (!canvas || typeof THREE === 'undefined' || window.innerWidth < 768) return;
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
