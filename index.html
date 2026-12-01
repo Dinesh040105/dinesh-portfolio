@@ -18,6 +18,28 @@
 
   <title>Dineshkumar M (Tenkasi) | UI/UX, SEO &amp; QA Portfolio</title>
 
+  <!-- Schema.org Person Structured Data for Entity SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Dineshkumar M",
+    "alternateName": "Dineshkumar Tenkasi",
+    "jobTitle": "UI/UX Designer, Graphic Designer, SEO Analyst & Software Tester",
+    "url": "https://dinesh-portfolio-xi-five.vercel.app/",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Tenkasi",
+      "addressRegion": "Tamil Nadu",
+      "addressCountry": "India"
+    },
+    "sameAs": [
+      "https://www.linkedin.com/in/dineshkumar-m-dk0401/",
+      "https://www.instagram.com/dineshkumar040105/"
+    ]
+  }
+  </script>
+
   <!-- Google Fonts: Plus Jakarta Sans (Display) & Inter (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -374,15 +396,6 @@
       animation: blobMorph 14s ease-in-out infinite reverse;
     }
 
-    /* Glassmorphic Floating Motion Card Pulse */
-    @keyframes cardLevitate {
-      0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50% { transform: translateY(-14px) rotate(1.5deg); }
-    }
-    .animate-levitate {
-      animation: cardLevitate 5.8s ease-in-out infinite;
-    }
-
     /* Interactive Cursor Spotlight */
     #cursor-spotlight {
       position: fixed;
@@ -396,6 +409,27 @@
       background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, rgba(129, 140, 248, 0.08) 40%, transparent 70%);
       transform: translate(-50%, -50%);
       transition: opacity 0.3s ease;
+    }
+
+    /* Mobile Speed Optimization */
+    @media (max-width: 767px) {
+      #hero-video,
+      #hero-3d-canvas,
+      #dark-3d-canvas {
+        display: none !important;
+      }
+      .hero-orange-overlay,
+      .text-gradient-sunset,
+      .animate-blob-1,
+      .animate-blob-2,
+      .animate-spin-slow,
+      .animate-spin-reverse-slow,
+      .animate-marquee {
+        animation: none !important;
+      }
+      .tilt-3d {
+        transform: none !important;
+      }
     }
   </style>
 </head>
@@ -462,7 +496,7 @@
        ===================================================================== -->
   <section id="hero" class="relative min-h-screen w-full flex flex-col justify-between overflow-hidden bg-brand-orange text-white pt-28 pb-10">
 
-    <!-- Full-Bleed Background Video Container -->
+    <!-- Full-Bleed Background Video Container (Loaded only on Desktop) -->
     <video
       id="hero-video"
       class="absolute inset-0 w-full h-full object-cover object-center scale-105"
@@ -470,7 +504,7 @@
       muted
       loop
       playsinline
-      src="hero-video.mp4"
+      preload="none"
     ></video>
 
     <!-- Fallback Animated Ambient Motion Backdrop -->
@@ -483,7 +517,7 @@
     <!-- Sunset Aurora Gradient Fading Over the Video -->
     <div class="absolute inset-0 hero-orange-overlay editorial-grain pointer-events-none"></div>
 
-    <!-- Cinematic Animated Particle & Light-Wave Canvas (Video-Like Motion) -->
+    <!-- Cinematic Animated Particle & Light-Wave Canvas -->
     <canvas id="hero-motion-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
 
     <!-- Interactive Three.js 3D Sculptural Canvas Overlay -->
@@ -547,7 +581,7 @@
       </div>
 
       <p class="animate-hero-4 mt-3 text-base sm:text-lg text-white/85 max-w-2xl font-normal">
-        Creating User-Friendly Designs &amp; Quality Digital Experiences
+        Creating User-Friendly Designs &amp; Quality Digital Experiences from Tenkasi
       </p>
 
       <!-- Hero Action Buttons -->
@@ -573,7 +607,7 @@
         </div>
         <div class="sm:border-r border-white/20 sm:px-6">
           <p class="text-[11px] uppercase tracking-widest text-cyan-200/80 font-semibold">Location</p>
-          <p class="font-display font-bold text-lg sm:text-xl mt-0.5">Tenkasi, India</p>
+          <p class="font-display font-bold text-lg sm:text-xl mt-0.5">Tenkasi, Tamil Nadu, India</p>
         </div>
         <div class="sm:pl-6">
           <p class="text-[11px] uppercase tracking-widest text-cyan-200/80 font-semibold">Core Focus</p>
@@ -612,17 +646,11 @@
         <!-- Circular Portrait Column (Left Column) -->
         <div class="lg:col-span-5 reveal perspective-stage flex flex-col items-center">
           <div data-tilt class="tilt-3d relative group">
-            <!-- Soft Glowing Aura Behind Circle -->
             <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-sky-400 via-indigo-500 to-purple-500 opacity-35 blur-2xl group-hover:opacity-60 transition-opacity duration-500"></div>
-
-            <!-- Rotating Orbital Dashed Rings -->
             <div class="absolute -inset-3.5 rounded-full border-2 border-dashed border-indigo-400/50 animate-spin-slow pointer-events-none"></div>
             <div class="absolute -inset-6 rounded-full border border-dotted border-cyan-400/45 animate-spin-reverse-slow pointer-events-none"></div>
 
-            <!-- Medium-Sized Circular Portrait Frame -->
-            <div
-              class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full p-1.5 bg-gradient-to-tr from-sky-400 via-indigo-500 to-purple-500 shadow-[0_24px_50px_-12px_rgba(79,70,229,0.4)]"
-            >
+            <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full p-1.5 bg-gradient-to-tr from-sky-400 via-indigo-500 to-purple-500 shadow-[0_24px_50px_-12px_rgba(79,70,229,0.4)]">
               <div class="relative w-full h-full rounded-full overflow-hidden bg-slate-900 border-4 border-white">
                 <img
                   id="about-portrait"
@@ -631,8 +659,6 @@
                   class="w-full h-full object-cover object-top"
                   onerror="this.classList.add('hidden'); document.getElementById('portrait-placeholder').classList.remove('hidden');"
                 />
-
-                <!-- Clean Initials Fallback if local image isn't attached yet -->
                 <div
                   id="portrait-placeholder"
                   class="hidden w-full h-full flex flex-col items-center justify-center text-center p-4 bg-gradient-to-br from-slate-800 via-indigo-950 to-slate-900 text-white"
@@ -643,13 +669,12 @@
             </div>
           </div>
 
-          <!-- Name & Role Directly Below Profile Picture -->
           <div class="text-center mt-5">
             <h3 class="font-display font-extrabold text-xl sm:text-2xl text-brand-espresso tracking-tight">
               Dineshkumar M
             </h3>
             <p class="text-xs sm:text-sm font-semibold text-indigo-600 mt-1">
-              UI/UX &amp; Graphic Designer · Freelancer
+              UI/UX &amp; Graphic Designer · Tenkasi
             </p>
           </div>
         </div>
@@ -666,10 +691,9 @@
           </h2>
 
           <p class="text-base sm:text-lg text-brand-espresso/85 leading-relaxed mb-8">
-            I am a versatile digital professional with practical experience across UI/UX design, graphic design, SEO &amp; digital marketing, and software testing. Working as a freelance designer alongside experience as a graphic &amp; web designer and social media executive, I bring a blend of creative design, audience engagement, and analytical problem-solving to every project.
+            I am Dineshkumar M from Tenkasi, Tamil Nadu — a versatile digital professional with practical experience across UI/UX design, graphic design, SEO &amp; digital marketing, and software testing. Working as a freelance designer alongside experience as a graphic &amp; web designer and social media executive, I bring a blend of creative design, audience engagement, and analytical problem-solving to every project.
           </p>
 
-          <!-- Core Disciplines Strip -->
           <div class="pt-6 border-t border-brand-sandBorder">
             <p class="text-xs font-semibold uppercase tracking-wider text-brand-muted mb-4">Core Disciplines</p>
             <div class="flex flex-wrap gap-2.5">
@@ -711,7 +735,6 @@
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-5 sm:gap-6 perspective-stage">
-          <!-- 1. Adobe Photoshop (Ps) -->
           <div data-tilt class="tilt-3d rounded-3xl bg-gradient-to-b from-white via-white to-sky-50/70 backdrop-blur-sm border border-sky-200/70 p-6 flex flex-col items-center text-center shadow-sm hover:shadow-[0_20px_40px_-12px_rgba(49,168,255,0.28)]">
             <div class="icon-3d-tile tile-ps w-20 h-20 flex items-center justify-center mb-5">
               <span class="icon-3d-glyph font-display font-extrabold text-3xl text-[#31A8FF] tracking-tight">Ps</span>
@@ -720,7 +743,6 @@
             <p class="text-xs text-brand-muted mt-1">Photo Retouching &amp; Key Visuals</p>
           </div>
 
-          <!-- 2. Adobe Illustrator (Ai) -->
           <div data-tilt class="tilt-3d rounded-3xl bg-gradient-to-b from-white via-white to-amber-50/70 backdrop-blur-sm border border-amber-200/70 p-6 flex flex-col items-center text-center shadow-sm hover:shadow-[0_20px_40px_-12px_rgba(255,154,0,0.28)]">
             <div class="icon-3d-tile tile-ai w-20 h-20 flex items-center justify-center mb-5">
               <span class="icon-3d-glyph font-display font-extrabold text-3xl text-[#FF9A00] tracking-tight">Ai</span>
@@ -729,7 +751,6 @@
             <p class="text-xs text-brand-muted mt-1">Vector Brand Systems &amp; Icons</p>
           </div>
 
-          <!-- 3. Adobe XD (Xd) -->
           <div data-tilt class="tilt-3d rounded-3xl bg-gradient-to-b from-white via-white to-fuchsia-50/70 backdrop-blur-sm border border-fuchsia-200/70 p-6 flex flex-col items-center text-center shadow-sm hover:shadow-[0_20px_40px_-12px_rgba(255,97,246,0.28)]">
             <div class="icon-3d-tile tile-xd w-20 h-20 flex items-center justify-center mb-5">
               <span class="icon-3d-glyph font-display font-extrabold text-3xl text-[#FF61F6] tracking-tight">Xd</span>
@@ -738,7 +759,6 @@
             <p class="text-xs text-brand-muted mt-1">Wireframes &amp; UI Flows</p>
           </div>
 
-          <!-- 4. Figma -->
           <div data-tilt class="tilt-3d rounded-3xl bg-gradient-to-b from-white via-white to-purple-50/70 backdrop-blur-sm border border-purple-200/70 p-6 flex flex-col items-center text-center shadow-sm hover:shadow-[0_20px_40px_-12px_rgba(162,89,255,0.28)]">
             <div class="icon-3d-tile tile-figma w-20 h-20 flex items-center justify-center mb-5">
               <svg class="icon-3d-glyph w-10 h-10" viewBox="0 0 38 57" fill="none">
@@ -753,7 +773,6 @@
             <p class="text-xs text-brand-muted mt-1">Interactive Prototypes &amp; Design Systems</p>
           </div>
 
-          <!-- 5. SEO & Analytics -->
           <div data-tilt class="tilt-3d rounded-3xl bg-gradient-to-b from-white via-white to-emerald-50/70 backdrop-blur-sm border border-emerald-200/70 p-6 flex flex-col items-center text-center shadow-sm hover:shadow-[0_20px_40px_-12px_rgba(52,211,153,0.28)]">
             <div class="icon-3d-tile tile-seo w-20 h-20 flex items-center justify-center mb-5">
               <svg class="icon-3d-glyph w-11 h-11" viewBox="0 0 40 40" fill="none">
@@ -767,7 +786,6 @@
             <p class="text-xs text-brand-muted mt-1">Search Ranking &amp; Technical Audits</p>
           </div>
 
-          <!-- 6. Software Tester (QA) -->
           <div data-tilt class="tilt-3d rounded-3xl bg-gradient-to-b from-white via-white to-rose-50/70 backdrop-blur-sm border border-rose-200/70 p-6 flex flex-col items-center text-center shadow-sm hover:shadow-[0_20px_40px_-12px_rgba(244,63,94,0.28)]">
             <div class="icon-3d-tile tile-qa w-20 h-20 flex items-center justify-center mb-5">
               <svg class="icon-3d-glyph w-11 h-11" viewBox="0 0 40 40" fill="none">
@@ -780,7 +798,6 @@
             <p class="text-xs text-brand-muted mt-1">Manual, Automation &amp; STLC QA</p>
           </div>
 
-          <!-- 7. Content Creation -->
           <div data-tilt class="tilt-3d rounded-3xl bg-gradient-to-b from-white via-white to-pink-50/70 backdrop-blur-sm border border-pink-200/70 p-6 flex flex-col items-center text-center shadow-sm hover:shadow-[0_20px_40px_-12px_rgba(244,114,182,0.28)]">
             <div class="icon-3d-tile tile-content w-20 h-20 flex items-center justify-center mb-5">
               <svg class="icon-3d-glyph w-11 h-11" viewBox="0 0 40 40" fill="none">
@@ -792,7 +809,6 @@
             <p class="text-xs text-brand-muted mt-1">Reels, Campaigns &amp; Video Editing</p>
           </div>
 
-          <!-- 8. WordPress Design -->
           <div data-tilt class="tilt-3d rounded-3xl bg-gradient-to-b from-white via-white to-sky-50/70 backdrop-blur-sm border border-sky-200/70 p-6 flex flex-col items-center text-center shadow-sm hover:shadow-[0_20px_40px_-12px_rgba(56,189,248,0.28)]">
             <div class="icon-3d-tile tile-wp w-20 h-20 flex items-center justify-center mb-5">
               <span class="icon-3d-glyph font-display font-extrabold text-3xl text-[#38BDF8] tracking-tight">W</span>
@@ -812,7 +828,6 @@
   <section id="experience" class="sand-aurora-bg text-brand-espresso py-24 sm:py-32">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
 
-      <!-- Section Header -->
       <div class="max-w-2xl mb-16 reveal">
         <div class="inline-flex items-center gap-2 text-indigo-600 font-semibold text-xs uppercase tracking-[0.2em] mb-4">
           <span class="w-8 h-[2px] bg-indigo-600"></span>
@@ -823,12 +838,10 @@
         </h2>
       </div>
 
-      <!-- Vertical Editorial Timeline -->
       <div class="relative border-l-2 border-indigo-500/45 ml-3 sm:ml-6 space-y-12 perspective-stage">
 
-        <!-- Role 1: Freelance UI/UX & Graphic Designer (Present) -->
+        <!-- Role 1: Freelance UI/UX & Graphic Designer -->
         <div class="relative pl-8 sm:pl-12 reveal">
-          <!-- Timeline Node -->
           <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-gradient-to-tr from-emerald-400 to-cyan-500 ring-4 ring-emerald-100 shadow-md"></span>
 
           <div data-tilt class="tilt-3d rounded-3xl bg-gradient-to-br from-white/95 via-slate-50/95 to-emerald-50/75 border border-emerald-200/80 p-7 sm:p-9 shadow-sm hover:shadow-[0_24px_45px_-12px_rgba(16,185,129,0.18)] transition-shadow">
@@ -851,7 +864,6 @@
               Collaborating with global and local clients to deliver custom mobile &amp; web UI/UX designs, brand visual identities, social media creatives, promotional reels, and responsive WordPress landing pages.
             </p>
 
-            <!-- Tech & Skill Tags -->
             <div class="flex flex-wrap gap-2">
               <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-brand-espresso text-xs font-semibold">UI/UX Design</span>
               <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-brand-espresso text-xs font-semibold">Graphic Design</span>
@@ -864,7 +876,6 @@
 
         <!-- Role 2: Social Media Executive -->
         <div class="relative pl-8 sm:pl-12 reveal">
-          <!-- Timeline Node -->
           <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-gradient-to-tr from-sky-500 to-indigo-600 ring-4 ring-indigo-100 shadow-md"></span>
 
           <div data-tilt class="tilt-3d rounded-3xl bg-gradient-to-br from-white/95 via-slate-50/95 to-sky-50/75 border border-indigo-200/70 p-7 sm:p-9 shadow-sm hover:shadow-[0_24px_45px_-12px_rgba(79,70,229,0.18)] transition-shadow">
@@ -881,7 +892,6 @@
               Managed end-to-end digital presence, daily campaign graphics, and high-reach promotional reels across Instagram, Facebook, X, and YouTube to boost public outreach and audience engagement.
             </p>
 
-            <!-- Tech & Skill Tags -->
             <div class="flex flex-wrap gap-2">
               <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-brand-espresso text-xs font-semibold">Social Media Management</span>
               <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-brand-espresso text-xs font-semibold">Content Creation</span>
@@ -894,7 +904,6 @@
 
         <!-- Role 3: Tamizha Software Solutions -->
         <div class="relative pl-8 sm:pl-12 reveal">
-          <!-- Timeline Node -->
           <span class="absolute -left-[11px] top-1.5 w-5 h-5 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 ring-4 ring-indigo-100 shadow-md"></span>
 
           <div data-tilt class="tilt-3d rounded-3xl bg-gradient-to-br from-white/95 via-slate-50/95 to-purple-50/75 border border-purple-200/70 p-7 sm:p-9 shadow-sm hover:shadow-[0_24px_45px_-12px_rgba(124,58,237,0.18)] transition-shadow">
@@ -924,7 +933,6 @@
               Conceptualized and designed daily social media creatives, vector illustrations, promotional reels, and responsive WordPress landing pages while collaborating with marketing and dev teams.
             </p>
 
-            <!-- Tech & Skill Tags -->
             <div class="flex flex-wrap gap-2">
               <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-brand-espresso text-xs font-semibold">Adobe Photoshop</span>
               <span class="px-3.5 py-1.5 rounded-xl bg-indigo-50 text-brand-espresso text-xs font-semibold">Adobe Illustrator</span>
@@ -944,12 +952,10 @@
        4. PROJECTS SECTION — Midnight Sapphire & Cyan/Violet Aurora
        ===================================================================== -->
   <section id="projects" class="charcoal-aurora-bg text-brand-cream py-24 sm:py-32 border-b border-white/10 relative overflow-hidden">
-    <!-- Interactive Three.js Dark 3D Sculptural Backdrop -->
     <canvas id="dark-3d-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-65"></canvas>
 
     <div class="max-w-6xl mx-auto px-5 sm:px-8 relative z-10">
 
-      <!-- Section Header -->
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 reveal">
         <div>
           <div class="inline-flex items-center gap-2 text-cyan-400 font-semibold text-xs uppercase tracking-[0.2em] mb-4">
@@ -965,13 +971,11 @@
         </p>
       </div>
 
-      <!-- 3 Project Cards Grid with 3D Perspective Tilt -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 perspective-stage">
 
-        <!-- PROJECT 1: Modern E-Commerce Mobile App UI/UX -->
+        <!-- PROJECT 1 -->
         <article data-tilt class="tilt-3d glow-border-card project-card rounded-3xl backdrop-blur-md overflow-hidden flex flex-col justify-between hover:shadow-[0_28px_55px_-12px_rgba(56,189,248,0.38)] transition-all duration-300 reveal">
           <div>
-            <!-- Designed Cover Graphic -->
             <div class="relative h-60 w-full overflow-hidden bg-gradient-to-br from-[#162B4D] via-[#1D1B4B] to-[#0F172A] border-b border-white/10 p-6 flex items-center justify-center">
               <div class="absolute -top-10 -right-10 w-40 h-40 rounded-full bg-sky-400/35 blur-2xl"></div>
               <div class="relative flex items-end gap-3">
@@ -1021,7 +1025,6 @@
               </span>
             </div>
 
-            <!-- Project Details -->
             <div class="p-7">
               <h3 class="font-display font-bold text-xl text-white mb-3 leading-snug">
                 Modern E-Commerce Mobile App UI/UX
@@ -1032,7 +1035,6 @@
             </div>
           </div>
 
-          <!-- Tags Footer -->
           <div class="px-7 pb-7 pt-2 flex flex-wrap gap-2">
             <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-brand-cream/85">UI/UX Design</span>
             <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-brand-cream/85">Figma</span>
@@ -1041,10 +1043,9 @@
           </div>
         </article>
 
-        <!-- PROJECT 2: Brand Identity & Social Media Campaign Suite -->
+        <!-- PROJECT 2 -->
         <article data-tilt class="tilt-3d glow-border-card project-card rounded-3xl backdrop-blur-md overflow-hidden flex flex-col justify-between hover:shadow-[0_28px_55px_-12px_rgba(168,85,247,0.38)] transition-all duration-300 reveal">
           <div>
-            <!-- Designed Cover Graphic -->
             <div class="relative h-60 w-full overflow-hidden bg-gradient-to-br from-[#2E1A47] via-[#1E1B4B] to-[#0F172A] border-b border-white/10 p-6 flex items-center justify-center">
               <div class="absolute -bottom-10 -left-10 w-44 h-44 rounded-full bg-purple-500/35 blur-2xl"></div>
               <div class="relative w-full max-w-[230px] h-40">
@@ -1084,7 +1085,6 @@
               </span>
             </div>
 
-            <!-- Project Details -->
             <div class="p-7">
               <h3 class="font-display font-bold text-xl text-white mb-3 leading-snug">
                 Brand Identity &amp; Social Media Campaign Suite
@@ -1095,7 +1095,6 @@
             </div>
           </div>
 
-          <!-- Tags Footer -->
           <div class="px-7 pb-7 pt-2 flex flex-wrap gap-2">
             <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-brand-cream/85">Graphic Design</span>
             <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-brand-cream/85">Adobe Photoshop</span>
@@ -1104,10 +1103,9 @@
           </div>
         </article>
 
-        <!-- PROJECT 3: Website SEO Audit & QA Testing Suite -->
+        <!-- PROJECT 3 -->
         <article data-tilt class="tilt-3d glow-border-card project-card rounded-3xl backdrop-blur-md overflow-hidden flex flex-col justify-between hover:shadow-[0_28px_55px_-12px_rgba(52,211,153,0.32)] transition-all duration-300 reveal">
           <div>
-            <!-- Designed Cover Graphic -->
             <div class="relative h-60 w-full overflow-hidden bg-gradient-to-br from-[#132E28] via-[#17212B] to-[#141418] border-b border-white/10 p-6 flex items-center justify-center">
               <div class="absolute -top-8 right-6 w-36 h-36 rounded-full bg-emerald-400/25 blur-2xl"></div>
               <div class="relative w-full max-w-[235px] rounded-2xl bg-[#121214] border border-white/15 p-4 shadow-2xl">
@@ -1150,7 +1148,6 @@
               </span>
             </div>
 
-            <!-- Project Details -->
             <div class="p-7">
               <h3 class="font-display font-bold text-xl text-white mb-3 leading-snug">
                 Website SEO Audit &amp; QA Testing Suite
@@ -1161,7 +1158,6 @@
             </div>
           </div>
 
-          <!-- Tags Footer -->
           <div class="px-7 pb-7 pt-2 flex flex-wrap gap-2">
             <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-brand-cream/85">Technical SEO</span>
             <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs font-medium text-brand-cream/85">Google Search Console</span>
@@ -1182,7 +1178,6 @@
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
 
       <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#172038] via-[#15192E] to-[#0E1220] border border-white/15 p-8 sm:p-14 lg:p-16 shadow-[0_30px_70px_-15px_rgba(99,102,241,0.32)] reveal">
-        <!-- Ambient Gradient Orbs Inside Contact Card -->
         <div class="pointer-events-none absolute -top-24 -right-24 w-80 h-80 rounded-full bg-gradient-to-br from-sky-400/25 via-indigo-500/25 to-transparent blur-3xl"></div>
         <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-gradient-to-tr from-purple-500/25 via-cyan-400/15 to-transparent blur-3xl"></div>
 
@@ -1200,9 +1195,7 @@
             Looking forward to exploring new career opportunities in UI/UX Design, Graphic Design, SEO, or Software Testing and collaborating on exciting projects!
           </p>
 
-          <!-- Contact Action Buttons -->
           <div class="flex flex-wrap items-center gap-4">
-            <!-- Gmail Icon Button -->
             <a
               href="mailto:dineshkumar040105@gmail.com"
               title="Gmail — dineshkumar040105@gmail.com"
@@ -1214,7 +1207,6 @@
               <span>Gmail</span>
             </a>
 
-            <!-- LinkedIn Button -->
             <a
               href="https://www.linkedin.com/in/dineshkumar-m-dk0401/"
               target="_blank"
@@ -1227,7 +1219,6 @@
               <span>LinkedIn</span>
             </a>
 
-            <!-- WhatsApp Button -->
             <a
               href="https://wa.me/916385430794?text=Hi%20Dineshkumar%2C%20I%20visited%20your%20portfolio!"
               target="_blank"
@@ -1240,7 +1231,6 @@
               <span>WhatsApp</span>
             </a>
 
-            <!-- Instagram Button -->
             <a
               href="https://www.instagram.com/dineshkumar040105/"
               target="_blank"
@@ -1256,7 +1246,6 @@
         </div>
       </div>
 
-      <!-- Bottom Copyright Row -->
       <div class="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-brand-cream/55">
         <p>&copy; <span id="current-year"></span> Dineshkumar M. All rights reserved.</p>
         <p>Tenkasi, Tamil Nadu, India</p>
@@ -1269,8 +1258,19 @@
        INTERACTIVE SCRIPTS (Motion Canvas, Typewriter, Three.js 3D & Tilt)
        ===================================================================== -->
   <script>
-    // Set current copyright year
     document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    function isMobileViewport() {
+      return window.innerWidth < 768 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    }
+
+    // Load background video ONLY on desktop so mobile saves bandwidth & CPU
+    function initHeroVideo() {
+      const video = document.getElementById('hero-video');
+      if (!video || isMobileViewport()) return;
+      video.src = 'hero-video.mp4';
+      video.load();
+    }
 
     // -----------------------------------------------------------------------
     // 0. CINEMATIC HERO MOTION CANVAS (LIGHT WAVES, SHOOTING STARS & PARTICLES)
@@ -1278,7 +1278,7 @@
     function initHeroMotionCanvas() {
       const canvas = document.getElementById('hero-motion-canvas');
       if (!canvas) return;
-      const isMobile = window.innerWidth < 768;
+      const mobile = isMobileViewport();
       const ctx = canvas.getContext('2d');
       let width = (canvas.width = canvas.parentElement.clientWidth);
       let height = (canvas.height = canvas.parentElement.clientHeight);
@@ -1289,7 +1289,7 @@
         height = canvas.height = canvas.parentElement.clientHeight;
       });
 
-      const particleCount = isMobile ? 18 : 55;
+      const particleCount = mobile ? 12 : 55;
       const particles = Array.from({ length: particleCount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
@@ -1299,8 +1299,7 @@
         alpha: Math.random() * 0.6 + 0.25,
       }));
 
-      // Shooting Stars / Light Streaks for Video-Like Energy
-      const shootingStars = Array.from({ length: isMobile ? 2 : 4 }, () => ({
+      const shootingStars = Array.from({ length: mobile ? 1 : 4 }, () => ({
         x: Math.random() * width,
         y: Math.random() * (height * 0.5),
         len: Math.random() * 90 + 60,
@@ -1309,17 +1308,22 @@
       }));
 
       let tick = 0;
-      function drawMotionFrame() {
+      let lastFrameTime = 0;
+      const frameInterval = mobile ? 1000 / 30 : 1000 / 60;
+
+      function drawMotionFrame(now = 0) {
         requestAnimationFrame(drawMotionFrame);
+        if (now - lastFrameTime < frameInterval) return;
+        lastFrameTime = now;
+
         tick += 0.016;
         ctx.clearRect(0, 0, width, height);
 
-        // Flowing Luminous Energy Waves (Video Motion Feel)
-        const waveCount = isMobile ? 2 : 4;
+        const waveCount = mobile ? 1 : 4;
         for (let w = 0; w < waveCount; w++) {
           ctx.beginPath();
           const baseY = height * (0.28 + w * 0.16);
-          const step = isMobile ? 36 : 20;
+          const step = mobile ? 48 : 20;
           for (let x = 0; x <= width; x += step) {
             const y =
               baseY +
@@ -1340,7 +1344,6 @@
           ctx.stroke();
         }
 
-        // Animated Shooting Light Streaks
         shootingStars.forEach((s) => {
           s.x += s.speed;
           s.y += s.speed * 0.35;
@@ -1359,7 +1362,6 @@
           ctx.stroke();
         });
 
-        // Rising Glowing Bokeh Particles & Constellation Links
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
           p.x += p.vx;
@@ -1377,7 +1379,7 @@
           ctx.fillStyle = `rgba(125, 211, 252, ${p.alpha})`;
           ctx.fill();
 
-          if (!isMobile) {
+          if (!mobile) {
             for (let j = i + 1; j < particles.length; j++) {
               const p2 = particles[j];
               const dx = p.x - p2.x;
@@ -1395,10 +1397,9 @@
           }
         }
       }
-      drawMotionFrame();
+      requestAnimationFrame(drawMotionFrame);
     }
 
-    // Smooth Zero-Lag Role Switcher (No Typewriter Jitter on Mobile)
     function initHeroTypewriter() {
       const el = document.getElementById('hero-typewriter');
       if (!el) return;
@@ -1417,11 +1418,11 @@
     }
 
     // -----------------------------------------------------------------------
-    // 1. THREE.JS 3D SCULPTURAL FLOATING GEOMETRY (HERO & DARK PROJECTS)
+    // 1. THREE.JS 3D SCULPTURAL FLOATING GEOMETRY (DESKTOP ONLY)
     // -----------------------------------------------------------------------
     function initHero3DScene() {
       const canvas = document.getElementById('hero-3d-canvas');
-      if (!canvas || typeof THREE === 'undefined' || window.innerWidth < 768) return;
+      if (!canvas || typeof THREE === 'undefined' || isMobileViewport()) return;
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
@@ -1431,7 +1432,6 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
       renderer.setSize(canvas.clientWidth, canvas.clientHeight);
 
-      // Warm Studio Lighting for 3D Sculptural Gloss
       const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
       scene.add(ambientLight);
 
@@ -1443,7 +1443,6 @@
       rimLight.position.set(-6, -4, 5);
       scene.add(rimLight);
 
-      // Glossy 3D Sculptural Objects (Cool Cyan & Indigo Glass)
       const clayMat = new THREE.MeshPhysicalMaterial({
         color: 0x7dd3fc,
         roughness: 0.2,
@@ -1510,7 +1509,7 @@
 
     function initDarkProjects3DScene() {
       const canvas = document.getElementById('dark-3d-canvas');
-      if (!canvas || typeof THREE === 'undefined' || window.innerWidth < 768) return;
+      if (!canvas || typeof THREE === 'undefined' || isMobileViewport()) return;
 
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(45, canvas.clientWidth / canvas.clientHeight, 0.1, 100);
@@ -1573,9 +1572,10 @@
     }
 
     // -----------------------------------------------------------------------
-    // 2. INTERACTIVE 3D PERSPECTIVE TILT ON CARDS & PORTRAIT
+    // 2. INTERACTIVE 3D PERSPECTIVE TILT ON CARDS & PORTRAIT (DESKTOP ONLY)
     // -----------------------------------------------------------------------
     function init3DCardTilt() {
+      if (isMobileViewport()) return;
       const tiltElements = document.querySelectorAll('[data-tilt]');
       tiltElements.forEach((el) => {
         el.addEventListener('mousemove', (e) => {
@@ -1595,7 +1595,6 @@
       });
     }
 
-    // Mobile Menu Toggle
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     mobileMenuBtn.addEventListener('click', () => {
@@ -1606,7 +1605,6 @@
       link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
     });
 
-    // Scroll Reveal Intersection Observer
     const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -1620,17 +1618,16 @@
 
     document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
-    // Start 3D Animations & Tilt Physics on Window Load
     window.addEventListener('load', () => {
+      initHeroVideo();
       initHeroMotionCanvas();
       initHeroTypewriter();
       initHero3DScene();
       initDarkProjects3DScene();
       init3DCardTilt();
 
-      // Interactive Cursor Spotlight Tracking
       const spotlight = document.getElementById('cursor-spotlight');
-      if (spotlight) {
+      if (spotlight && !isMobileViewport()) {
         window.addEventListener('mousemove', (e) => {
           spotlight.style.left = `${e.clientX}px`;
           spotlight.style.top = `${e.clientY}px`;
